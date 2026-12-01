@@ -11,6 +11,7 @@ on:
 env:
   TERRAFORM_PLAN_FILE: create_workspace
   WORKING_DIRECTORY: 'aws/2026/11/bootstrap/'
+  TF_VARS_FILE: 'bootstrap.tfvars'
 
 # Jobs 생성
 jobs:
@@ -31,13 +32,13 @@ jobs:
           cli_config_credentials_token: ${{ secrets.ORGANIZATION_LEE_PERSONAL_PROJECT_TOKEN }}
 
       - name: "Terraform Provider 설치"
-        run: terraform init -input=false -reconfigure
+        run: terraform init -input=false
 
-      # - name: "Terraform Validation"
-      #   run: terraform validate -no-color
+      - name: "Terraform Validation"
+        run: terraform validate -no-color
 
-      # - name: "Terraform Plan"
-      #   run: terraform plan -out ${{ env.TERRAFORM_PLAN_FILE }} -no-input -no-color
+      - name: "Terraform Plan"
+        run: terraform plan -var-file ${{ env.TF_VARS_FILE }} -out ${{ env.TERRAFORM_PLAN_FILE }} -no-input -no-color 
 
-      # - name: "Terraform Apply"
-      #   run: terraform apply ${{ env.TERRAFORM_PLAN_FILE }} -no-color
+      - name: "Terraform Apply"
+        run: terraform apply ${{ env.TERRAFORM_PLAN_FILE }} -no-color

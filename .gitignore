@@ -26,12 +26,11 @@ build/
 crash.log
 crash.*.log
 
-# Exclude all .tfvars files, which are likely to contain sensitive data, such as
-# password, private keys, and other secrets. These should not be part of version 
-# control as they are data points which are potentially sensitive and subject 
-# to change depending on the environment.
-*.tfvars
-*.tfvars.json
+# 사용하지 않는 규칙. 민감한 정보가 담기는 변수는 변수 파일에 정의만 하세요.
+# 실제 값은 Github Actions 나 다른 CI/CD 및 비밀정보를 다루는 서비스를 통해 값을 불러와 명령어와 환경 변수로 일시적으로
+# 값을 넣고 환경변수를 초기화 하는 방법을 사용하세요.
+# *.tfvars
+# *.tfvars.json
 
 # Ignore override files as they are usually used to override resources locally and so
 # are not checked in

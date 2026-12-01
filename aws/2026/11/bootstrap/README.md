@@ -11,6 +11,20 @@ Github Action 에서 Terraform Cloud Workspace를 생성하고 이 Workspace에�
 - Terraform Cloud에서 이미 Organization이 만들어짐
 - 개발자 PC에서 적절한 권한을 가진 IAM 사용자로 로그인 된 상태
 
+## 사용 방법
+'backend.tf'를 먼저 초기화 설정을 해야 합니다.
+나머지 리소스 생성과 관련된 것들은 지난 커밋을 참고하거나 블로그 글을 참고하세요.
+
+## 필수 파일 설명
+
+'rules/': AI Agent가 읽고 이해할 수 있는 규칙들을 담았습니다. 사람과 AI 모두 이해하도록 만든 규칙들이 있으니 새로운 업데이트를 진행하면 이 안의 문서들을 업데이트 하세요. 테스트 중인 규칙의 경우 내부에 'dev/', 'staging/'과 같은 디랙토리를 만든 뒤에 테스트 하세요.
+
+'backend.tf': 가장 먼저 설정해야 하는 Terraform Backend가 지정되어 있습니다.
+
+'variables.tf': Terraform 변수가 정의 됩니다.
+
+'outputs.tf': Terraform 내에서 생성된 Block 중에서 내가 알아보고 싶은 Block의 결과값을 출력하는데 사용합니다.
+
 ## 작업 완료 조건
 Blue/Green 환경에 사용할 Workspace가 있어야 합니다.
 

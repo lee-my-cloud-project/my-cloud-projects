@@ -1,0 +1,11 @@
+# Blue Deployment용 TFC Workspace 생성
+resource "tfe_workspace" "blue_environment" {
+  name       = var.blue_environment
+  project_id = var.my_project_id
+}
+
+# Green Deployment용 TFC Workspace 생성
+resource "tfe_workspace" "green_environment" {
+  name       = var.green_environment
+  project_id = var.my_project_id
+}

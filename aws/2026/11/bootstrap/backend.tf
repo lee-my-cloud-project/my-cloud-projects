@@ -5,7 +5,7 @@ terraform {
 
     # TFC Workspace 생성
     workspaces {
-      name = "2026NovProject-bluegreendeploy-bootstrap"
+      name    = "2026NovProject-bluegreendeploy-bootstrap"
       project = "Cloud Projects"
     }
   }
