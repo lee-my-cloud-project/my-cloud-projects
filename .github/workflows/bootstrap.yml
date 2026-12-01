@@ -38,7 +38,7 @@ jobs:
         run: terraform validate -no-color
 
       - name: "Terraform Plan"
-        run: terraform plan -var-file ${{ env.TF_VARS_FILE }} -out ${{ env.TERRAFORM_PLAN_FILE }} -no-input -no-color 
+        run: terraform plan -var-file ${{ env.TF_VARS_FILE }} -out ${{ env.TERRAFORM_PLAN_FILE }} -no-color 
 
       - name: "Terraform Apply"
         run: terraform apply ${{ env.TERRAFORM_PLAN_FILE }} -no-color
