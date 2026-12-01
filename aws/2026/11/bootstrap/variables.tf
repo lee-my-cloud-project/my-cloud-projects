@@ -17,3 +17,11 @@ variable "green_environment" {
   type        = string
   description = "TFC Workspace의 이름"
 }
+
+## Ephemeral 또는 해당 속성이 부여된 변수
+
+variable "tfe_token" {
+  type        = string
+  ephemeral   = true
+  description = "Workspace에 부여하는 보안토큰값"
+}
