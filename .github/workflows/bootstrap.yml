@@ -30,8 +30,7 @@ jobs:
         uses: hashicorp/setup-terraform@v4.0.1
         with:
           terraform_version: "1.15.4"
-          # 주석 처리. 환경변수로도 충분할 시 삭제 예정.
-          # cli_config_credentials_token: ${{ secrets.ORGANIZATION_LEE_PERSONAL_PROJECT_TOKEN }}
+          cli_config_credentials_token: ${{ secrets.ORGANIZATION_LEE_PERSONAL_PROJECT_TOKEN }}
 
       - name: "Terraform Provider 설치"
         run: terraform init -input=false
