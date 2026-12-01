@@ -23,5 +23,8 @@ variable "green_environment" {
 variable "tfe_token" {
   type        = string
   ephemeral   = true
+  nullable    = false
   description = "Workspace에 부여하는 보안토큰값"
+  # 아무것도 입력 되지 않을시 공란
+  default = ""
 }

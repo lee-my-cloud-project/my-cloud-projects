@@ -11,14 +11,14 @@ terraform {
   }
 }
 
-#
+# 생성된 Workspace에 대한 정보 추출
 data "tfe_workspace" "bootstrap" {
   name         = "2026NovProject-bluegreendeploy-bootstrap"
   organization = var.my_organization_name
 }
 
 # Workspace가 가져야 할 권한을 부여
-resource "tfe_variable" "team_token" {
+resource "tfe_variable" "workspace_tfe_token" {
   ## 필수사항. 변수의 특성과 이름
   category = "env"
   key      = "TFE_TOKEN"

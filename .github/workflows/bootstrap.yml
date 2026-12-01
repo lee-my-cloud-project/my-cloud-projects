@@ -1,5 +1,5 @@
-name: "기본 기능 구성"
-run-name: ${{ github.actor }} 가 Terraform Cloud에 핵심 Workspace 및 권한을 설정
+name: "Workspace 권한 구성"
+run-name: 핵심 Workspace 에 권한 설정 시도
 
 on:
   push:
@@ -39,7 +39,7 @@ jobs:
         run: terraform validate -no-color
 
       - name: "Terraform Plan"
-        run: terraform plan -var-file ${{ env.TF_VARS_FILE }} -out ${{ env.TERRAFORM_PLAN_FILE }} -no-color 
+        run: terraform plan -var-file ${{ env.TF_VARS_FILE }} -out ${{ env.TERRAFORM_PLAN_FILE }} -no-color -input=false 
 
       - name: "Terraform Apply"
-        run: terraform apply ${{ env.TERRAFORM_PLAN_FILE }} -no-color
+        run: terraform apply ${{ env.TERRAFORM_PLAN_FILE }} -var 'tfe_token=${{ secrets.ORGANIZATION_LEE_PERSONAL_PROJECT_TOKEN }}' -no-color
