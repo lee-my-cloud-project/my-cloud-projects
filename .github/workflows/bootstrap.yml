@@ -12,6 +12,7 @@ env:
   TERRAFORM_PLAN_FILE: create_workspace
   WORKING_DIRECTORY: 'aws/2026/11/bootstrap/'
   TF_VARS_FILE: 'bootstrap.tfvars'
+  TFE_TOKEN: ${{ secrets.ORGANIZATION_LEE_PERSONAL_PROJECT_TOKEN }}
 
 # Jobs 생성
 jobs:
@@ -29,7 +30,8 @@ jobs:
         uses: hashicorp/setup-terraform@v4.0.1
         with:
           terraform_version: "1.15.4"
-          cli_config_credentials_token: ${{ secrets.ORGANIZATION_LEE_PERSONAL_PROJECT_TOKEN }}
+          # 주석 처리. 환경변수로도 충분할 시 삭제 예정.
+          # cli_config_credentials_token: ${{ secrets.ORGANIZATION_LEE_PERSONAL_PROJECT_TOKEN }}
 
       - name: "Terraform Provider 설치"
         run: terraform init -input=false
