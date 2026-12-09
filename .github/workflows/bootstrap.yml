@@ -1,5 +1,5 @@
-name: "Workspace 권한 구성"
-run-name: 핵심 Workspace 에 권한 설정 시도
+name: "Workspace 확인"
+run-name: 핵심 Workspace 필수 설정 확인하기
 
 on:
   push:
@@ -9,8 +9,10 @@ on:
 
 # Runner 환경 변수
 env:
-  TERRAFORM_PLAN_FILE: create_workspace
+  TERRAFORM_PLAN_FILE: check_workspace
   WORKING_DIRECTORY: 'aws/2026/11/bootstrap/'
+  ### 중요! 변경 전 확인!
+  # Terraform 설정용
   TF_VARS_FILE: 'bootstrap.tfvars'
   TFE_TOKEN: ${{ secrets.ORGANIZATION_LEE_PERSONAL_PROJECT_TOKEN }}
 
@@ -39,7 +41,7 @@ jobs:
         run: terraform validate -no-color
 
       - name: "Terraform Plan"
-        run: terraform plan -var-file ${{ env.TF_VARS_FILE }} -var 'tfe_token=${{ secrets.ORGANIZATION_LEE_PERSONAL_PROJECT_TOKEN }}' -out ${{ env.TERRAFORM_PLAN_FILE }} -no-color -input=false 
+        run: terraform plan -var-file ${{ env.TF_VARS_FILE }} -var 'tfe_token=${{ secrets.ORGANIZATION_LEE_PERSONAL_PROJECT_TOKEN }}' -out ${{ env.TERRAFORM_PLAN_FILE }} -no-color -input=false -refresh-only
 
       - name: "Terraform Apply"
         run: terraform apply -var 'tfe_token=${{ secrets.ORGANIZATION_LEE_PERSONAL_PROJECT_TOKEN }}' ${{ env.TERRAFORM_PLAN_FILE }} -no-color
